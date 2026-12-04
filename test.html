@@ -1,0 +1,82 @@
+!<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجربة حركات السكرول</title>
+    
+    <style>
+        /* تنسيق عام للصفحة عشان نعرف نعمل سكرول */
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #121212;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        section {
+            height: 100vh; /* كل قسم بياخد طول الشاشة بالكامل */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px dashed #333;
+        }
+
+        h2 { font-size: 3rem; color: #00d2ff; }
+        p { font-size: 1.5rem; color: #ccc; }
+
+        /* ========================================== */
+        /* ✨ الـ CSS السحري بتاع حركة السكرول الناعمة */
+        /* ========================================== */
+        .scroll-anime {
+            opacity: 0;
+            transform: translateY(50px); /* نازل لتحت 50 بكسل ومختفي */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        /* الكلاس اللي الجافا سكريبت هيضيفه أول ما عينك تيجي على القسم */
+        .scroll-anime.show {
+            opacity: 1;
+            transform: translateY(0); /* بيرجع لمكانه الطبيعي وبيظهر */
+        }
+    </style>
+</head>
+<body>
+
+    <section style="background-color: #1a1a1a;">
+        <h2>القسم الأول (الرئيسي)</h2>
+        <p>انزل تحت عشان تشوف السحر بتاع السكرول 👇</p>
+    </section>
+
+    <section class="scroll-anime" style="background-color: #222;">
+        <h2>القسم الثاني (من نحن)</h2>
+        <p>شفت ظهرت إزاي؟ طلعت لفوق ونورت بسلاسة!</p>
+    </section>
+
+    <section class="scroll-anime" style="background-color: #1a1a1a;">
+        <h2>القسم الثالث (خدماتنا)</h2>
+        <p>وهنا كمان الحركة اشتغلت أول ما وصلنا للقسم بالظبط.</p>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show'); // ضيف كلاس الظهور
+                    }
+                });
+            }, {
+                threshold: 0.2 // الحركة تبدأ أول ما يظهر 20% من القسم في الشاشة
+            });
+
+            // لقط كل العناصر اللي واخدة كلاس الـ scroll-anime وشغل عليها المراقب
+            const hiddenElements = document.querySelectorAll('.scroll-anime');
+            hiddenElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
